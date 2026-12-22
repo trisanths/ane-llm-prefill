@@ -1,27 +1,43 @@
-# Item 4: ANE prefill, KV bridge, MLX decode
+# ANE prefill alongside GPU decode on an M2 Pro
 
-Qwen3-0.6B dense, int8 weights on both engines, 512-token bucket. Medians over 5
-runs. Raw rows in `hybrid.jsonl`, code in `../hybrid.py` and `../hybrid2.py`.
+On Qwen3-0.6B the GPU retained **86.5%** of its decode rate while the ANE
+continuously prefilled other requests. I alternated idle and saturated ANE
+windows, then divided each saturated decode rate by its paired idle rate.
+The median excludes the first pair, which was still warming up.
 
-The model is smaller than the Qwen3-4B asked for; see "Why 0.6B" below.
+| Pair | ANE idle (tokens/s) | ANE saturated (tokens/s) | Retained | Prefills |
+|---|---:|---:|---:|---:|
+| 1 (warmup) | 62.57 | 65.30 | 104.4% | 13 |
+| 2 | 80.42 | 70.75 | 88.0% | 12 |
+| 3 | 80.15 | 69.33 | 86.5% | 13 |
+| 4 | 80.69 | 69.16 | 85.7% | 13 |
 
-## The result that matters: prefill is free
+Each window covered 96 decode tokens.
 
-Running a second request's prefill on the ANE while the GPU decodes the first
-costs the decode essentially nothing.
+The worker reported 38 prefills of 512 tokens each across the last three saturated runs. It starts 50 ms before the decode timer and can finish one last prefill after the timer stops. That makes the count useful for describing the load. Dividing it by the GPU timer would overestimate the ANE rate. The run includes 51 prefills
+if you count warmup. These measurements describe a continuously busy
+ANE. They don't estimate latency under a particular request arrival rate.
 
-| | tokens/s |
-|---|---|
-| decode alone on the GPU | 72.58 |
-| decode while the ANE prefills another request | 72.45 |
+[Recalculate the table](../compare_decode.py) · [Last eight rows of the FP16 run](contend.jsonl) · [Benchmark](../contend.py)
 
-That is 99.8 percent retention. During the 0.66 s it took to decode 48 tokens,
-the ANE completed 8 full 512-token prefills, so roughly 4096 prompt tokens were
-processed for free alongside a decode that did not slow down.
+## Why I withdrew the 99.8% result
 
-This is the whole argument for the split architecture, and it holds because the
-two engines contend for almost nothing. Decode is bandwidth-bound on the GPU;
-prefill is compute-bound on a separate accelerator with its own power rail.
+The first test used int8 weights and decoded just 48 tokens in 0.66 s.
+The rates were 72.58 tokens/s alone and 72.45 with ANE prefill. That short
+window covered only eight prefills. In longer tests, Metal compilation and
+warmup also distorted baselines taken at the start. Alternating conditions
+made the drift visible. The FP16 run above changed both the protocol and
+precision, so I can't attribute the difference to one change.
+
+For Qwen3-1.7B, swap reached 16.05 GB of 17.4 GB and decode varied from
+0.42 to 37 tokens/s. I couldn't measure contention reliably at that size.
+See the [memory measurements](segmentation.md).
+
+## Separate int8 latency experiment
+
+Qwen3-0.6B, int8 weights on both engines, 512-token bucket. The following
+tables come from the earlier latency experiment.
+[Rows](hybrid.jsonl) · [Code](../hybrid.py) · [Second pass](../hybrid2.py)
 
 ## Time to first token
 
@@ -30,8 +46,7 @@ prefill is compute-bound on a separate accelerator with its own power rail.
 | 512-token prompt | 0.110 s | 0.131 s |
 | tokens/s | 4649 | 3913 |
 
-The ANE is 1.19x faster, which is well short of the 2.5x it shows on raw chained
-GEMM. Two reasons, both structural rather than disappointing. Qwen3-0.6B has a
+The GPU took 1.19× as long on a prompt that filled its bucket. The gap was smaller than on chained matrix multiplies. Qwen3-0.6B has a
 hidden size of 1024, so every reduction is already narrow and the reduction-width
 advantage from item 3 has little to bite on. And the ANE always pays for the full
 512-token bucket even when the real prompt is shorter, while MLX prefills only
@@ -55,7 +70,7 @@ row is cheap because the bucket was already compiled by the first. This is the
 mandatory rather than an optimization: every distinct prompt length would
 otherwise pay 20 seconds.
 
-## The bridge is free
+## KV handoff costs 4 to 6 ms
 
 Adopting the ANE's per-layer K and V into MLX costs 4 to 6 ms for 15 to 59 MB of
 cache. That is consistent with the 50 GB/s host copy rate measured in item 2, and
@@ -65,8 +80,8 @@ the real positions, and MLX adopts them directly.
 
 ## Why 0.6B and not 4B
 
-Qwen3-1.7B and larger will not compile their batched prefill program on this
-machine, and the first diagnosis was wrong in an instructive way.
+In the original int8 run, the batched prefill program failed to compile at
+1.7B. The later contention test at 1.7B ran into swap pressure.
 
 The failure reports as `ane_e5rt_program_compile failed (mask=0x4)`, which looks
 like a compiler limit. Underneath, one attempt surfaced the real error:
@@ -93,76 +108,4 @@ The decoder is a Qwen3 implementation in MLX driven by the same weights the ANE
 uses, including per-head q and k RMSNorm, which Qwen3 has and Llama does not. It
 produces coherent continuations from a real prompt and gibberish from random
 token IDs, which is the expected behavior for both. Per-layer cosine for the
-prefill path itself is covered in results/block_bench.md; this step adds no new
-arithmetic, only the handoff.
-
-## What this sets up
-
-The concurrency result is strong enough to build on. A serving loop that keeps
-the GPU decoding while the ANE prefills queued requests gets the prefill
-throughput at no measured cost to interactive latency.
-
-Two things to fix before that is real. Bucket granularity needs to be finer than
-512 or short prompts waste most of their prefill. And the size ceiling needs
-resolving, since a 0.6B model is below the useful range and the blocker is a
-mixture of disk and an unexplained compile failure.
-
----
-
-# Correction: the concurrency headline was measured wrong
-
-The 99.8 percent decode retention above does not survive a correct measurement.
-The real figure on Qwen3-0.6B is about 87 percent.
-
-## What was wrong
-
-Three compounding faults, each of which flattered the result.
-
-**The window was too short.** The original test decoded 48 tokens in 0.66 s
-while a worker thread issued ANE prefills. Eight prefills fitted in that window.
-Contention needs longer to show.
-
-**The worker saturated the ANE.** It looped with no pause, which is not a serving
-pattern. On Qwen3-1.7B over a longer window the same code drove decode from 35
-tokens/s to 0.42, a 98 percent collapse, with the worker completing 890 prefills.
-That is the same code that reported 99.8 percent retention at 0.6B.
-
-**MLX warmup contaminated the baseline.** The first `generate()` compiles Metal
-kernels. In the duty-cycle rewrite, the uncontended baseline ran first and came
-out *slower* than the contended runs, producing a nonsensical 128 percent
-retention. Even after warming, throughput drifted upward across a run, from 63 to
-80 tokens/s on identical work.
-
-## The corrected measurement
-
-Interleaving idle and saturated conditions, so drift affects both equally:
-
-```
-sequence: 0:62.6  1:65.3  0:80.4  1:70.8  0:80.2  1:69.3  0:80.7  1:69.2
-```
-
-The first pair is still warming. The three stable pairs give ratios of 0.880,
-0.865 and 0.857.
-
-| ANE state | decode tokens/s |
-|---|---|
-| idle | 80.3 |
-| saturated | 69.2 |
-
-**Retention is 86 to 87 percent.** Saturating the ANE costs about 13 percent of
-GPU decode throughput.
-
-## What it is worth anyway
-
-During those runs the ANE completed 51 prefills of 512 tokens, roughly 26000
-prompt tokens, at a cost of 13 percent of decode. That is still a strong trade,
-and the architecture still holds. It is simply not free, and the earlier claim
-that it was free came from a measurement that could not have detected the cost.
-
-## Not measurable at 1.7B on this machine
-
-The same test at Qwen3-1.7B cannot be run here. The hybrid needs weights in
-ANEForge's host arrays, in the 28 baked segment programs, and in MLX
-simultaneously, which drove swap to 16.05 GB of 17.4 GB. Decode throughput across
-identical runs ranged from 0.42 to 37 tokens/s, which is swap noise rather than
-contention. See results/segmentation.md for the exact memory figures.
+prefill path is covered in the [block measurements](block_bench.md). The handoff test doesn’t establish token-by-token agreement or a task accuracy bound.
