@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="442" viewBox="0 0 960 442" role="img" aria-labelledby="title desc">
+<title id="title">The reduction dimension changes throughput</title>
+<desc id="desc">With K times N fixed, FP16 peaks at K of 2048 and W8A16 peaks at K of 4096.</desc>
+<rect width="960" height="442" rx="14" fill="#242424" stroke="#454545" stroke-width="2"/>
+<text x="36" y="47" font-size="25" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="start" fill="#ededed">The reduction dimension changes throughput</text>
+<text x="36" y="79" font-size="18" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="start" fill="#bdbdbd">Apple M2 Pro  /  1,024 rows  /  16,777,216 weights  /  median TFLOP/s</text>
+<circle cx="620" cy="110" r="8" fill="#b2b2b2" stroke="#242424" stroke-width="2"/>
+<text x="637" y="116" font-size="18" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="start" fill="#ededed">FP16</text>
+<circle cx="754" cy="110" r="8" fill="#48a1ff" stroke="#242424" stroke-width="2"/>
+<text x="771" y="116" font-size="18" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="start" fill="#ededed">W8A16</text>
+<path d="M90 355 L883 355" fill="none" stroke="#454545" stroke-width="1"/>
+<text x="71" y="361" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="end" fill="#bdbdbd">0</text>
+<path d="M90 311 L883 311" fill="none" stroke="#454545" stroke-width="1"/>
+<text x="71" y="317" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="end" fill="#bdbdbd">2</text>
+<path d="M90 267 L883 267" fill="none" stroke="#454545" stroke-width="1"/>
+<text x="71" y="273" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="end" fill="#bdbdbd">4</text>
+<path d="M90 223 L883 223" fill="none" stroke="#454545" stroke-width="1"/>
+<text x="71" y="229" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="end" fill="#bdbdbd">6</text>
+<path d="M90 179 L883 179" fill="none" stroke="#454545" stroke-width="1"/>
+<text x="71" y="185" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="end" fill="#bdbdbd">8</text>
+<path d="M90 135 L883 135" fill="none" stroke="#454545" stroke-width="1"/>
+<text x="71" y="141" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="end" fill="#bdbdbd">10</text>
+<text x="105" y="383" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="middle" fill="#ededed">1,024</text>
+<circle cx="105" cy="242.966" r="7" fill="#b2b2b2" stroke="#242424" stroke-width="2"/>
+<text x="96" y="268.966" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">5.09</text>
+<circle cx="105" cy="210.945" r="7" fill="#48a1ff" stroke="#242424" stroke-width="2"/>
+<text x="114" y="196.945" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">6.55</text>
+<text x="293" y="383" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="middle" fill="#ededed">2,048</text>
+<path d="M105 242.966 L293 187.014" fill="none" stroke="#b2b2b2" stroke-width="3"/>
+<circle cx="293" cy="187.014" r="7" fill="#b2b2b2" stroke="#242424" stroke-width="2"/>
+<text x="284" y="213.014" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">7.64</text>
+<path d="M105 210.945 L293 170.466" fill="none" stroke="#48a1ff" stroke-width="3"/>
+<circle cx="293" cy="170.466" r="7" fill="#48a1ff" stroke="#242424" stroke-width="2"/>
+<text x="302" y="156.466" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">8.39</text>
+<text x="481" y="383" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="middle" fill="#ededed">4,096</text>
+<path d="M293 187.014 L481 229.158" fill="none" stroke="#b2b2b2" stroke-width="3"/>
+<circle cx="481" cy="229.158" r="7" fill="#b2b2b2" stroke="#242424" stroke-width="2"/>
+<text x="472" y="255.158" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">5.72</text>
+<path d="M293 170.466 L481 167.147" fill="none" stroke="#48a1ff" stroke-width="3"/>
+<circle cx="481" cy="167.147" r="7" fill="#48a1ff" stroke="#242424" stroke-width="2"/>
+<text x="490" y="153.147" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">8.54</text>
+<text x="669" y="383" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="middle" fill="#ededed">8,192</text>
+<path d="M481 229.158 L669 283.201" fill="none" stroke="#b2b2b2" stroke-width="3"/>
+<circle cx="669" cy="283.201" r="7" fill="#b2b2b2" stroke="#242424" stroke-width="2"/>
+<text x="660" y="309.201" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">3.26</text>
+<path d="M481 167.147 L669 257.281" fill="none" stroke="#48a1ff" stroke-width="3"/>
+<circle cx="669" cy="257.281" r="7" fill="#48a1ff" stroke="#242424" stroke-width="2"/>
+<text x="678" y="243.281" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">4.44</text>
+<text x="857" y="383" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="middle" fill="#ededed">16,384</text>
+<path d="M669 283.201 L857 316.978" fill="none" stroke="#b2b2b2" stroke-width="3"/>
+<circle cx="857" cy="316.978" r="7" fill="#b2b2b2" stroke="#242424" stroke-width="2"/>
+<text x="848" y="342.978" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">1.73</text>
+<path d="M669 257.281 L857 316.414" fill="none" stroke="#48a1ff" stroke-width="3"/>
+<circle cx="857" cy="316.414" r="7" fill="#48a1ff" stroke="#242424" stroke-width="2"/>
+<text x="866" y="302.414" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="600" text-anchor="middle" fill="#ededed">1.75</text>
+<text x="480" y="421" font-size="17" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="400" text-anchor="middle" fill="#bdbdbd">K  /  reduction dimension, doubling each step</text>
+</svg>

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 285" width="1200" height="285" role="img"><title>One request moves from the ANE to MLX. An independent prefill competes with decode.</title>
+<rect x="0.5" y="0.5" width="1199" height="284" fill="#ffffff" stroke="#e6e6e6" rx="14" />
+<text x="39" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#656565" text-anchor="start">1   Prefill</text>
+<text x="39" y="67" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="650" fill="#1a1a1a" text-anchor="start">Prompt A on ANE</text>
+<text x="39" y="257" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">512 input tokens</text>
+<path d="M261 151H307m-9 -6l9 6 -9 6" stroke="#656565" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="39" y="97" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="57" y="97" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="75" y="97" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="93" y="97" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="111" y="97" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="129" y="97" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="147" y="97" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="165" y="97" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="183" y="97" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="201" y="97" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="219" y="97" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="39" y="115" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="57" y="115" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="75" y="115" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="93" y="115" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="111" y="115" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="129" y="115" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="147" y="115" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="165" y="115" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="183" y="115" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="201" y="115" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="219" y="115" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="39" y="133" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="57" y="133" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="75" y="133" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="93" y="133" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="111" y="133" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="129" y="133" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="147" y="133" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="165" y="133" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="183" y="133" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="201" y="133" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="219" y="133" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="39" y="151" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="57" y="151" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="75" y="151" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="93" y="151" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="111" y="151" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="129" y="151" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="147" y="151" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="165" y="151" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="183" y="151" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="201" y="151" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="219" y="151" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="39" y="169" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="57" y="169" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="75" y="169" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="93" y="169" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="111" y="169" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="129" y="169" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="147" y="169" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="165" y="169" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="183" y="169" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="201" y="169" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="219" y="169" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="39" y="187" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="57" y="187" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="75" y="187" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="93" y="187" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="111" y="187" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="129" y="187" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="147" y="187" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="165" y="187" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="183" y="187" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="201" y="187" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="219" y="187" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="39" y="205" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="57" y="205" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="75" y="205" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="93" y="205" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="111" y="205" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="129" y="205" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="147" y="205" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="165" y="205" width="14" height="14" fill="#166df3" stroke="none" rx="3" />
+<rect x="183" y="205" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<rect x="201" y="205" width="14" height="14" fill="#eaf2ff" stroke="none" rx="3" />
+<rect x="219" y="205" width="14" height="14" fill="#91bafb" stroke="none" rx="3" />
+<text x="334" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#656565" text-anchor="start">2   Handoff</text>
+<text x="334" y="67" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="650" fill="#1a1a1a" text-anchor="start">Trim the KV cache</text>
+<text x="334" y="257" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">Keep valid positions</text>
+<path d="M556 151H602m-9 -6l9 6 -9 6" stroke="#656565" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="334" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="550" fill="#1a1a1a" text-anchor="start">K</text>
+<rect x="364" y="106" width="15" height="41" fill="#166df3" stroke="none" rx="3" />
+<rect x="383" y="106" width="15" height="41" fill="#166df3" stroke="none" rx="3" />
+<rect x="402" y="106" width="15" height="41" fill="#166df3" stroke="none" rx="3" />
+<rect x="421" y="106" width="15" height="41" fill="#166df3" stroke="none" rx="3" />
+<rect x="440" y="106" width="15" height="41" fill="#166df3" stroke="none" rx="3" />
+<rect x="459" y="106" width="15" height="41" fill="#166df3" stroke="none" rx="3" />
+<rect x="478" y="106" width="15" height="41" fill="#166df3" stroke="none" rx="3" />
+<rect x="497" y="106" width="15" height="41" fill="#e6e8ec" stroke="none" rx="3" />
+<rect x="516" y="106" width="15" height="41" fill="#e6e8ec" stroke="none" rx="3" />
+<text x="334" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="550" fill="#1a1a1a" text-anchor="start">V</text>
+<rect x="364" y="164" width="15" height="41" fill="#91bafb" stroke="none" rx="3" />
+<rect x="383" y="164" width="15" height="41" fill="#91bafb" stroke="none" rx="3" />
+<rect x="402" y="164" width="15" height="41" fill="#91bafb" stroke="none" rx="3" />
+<rect x="421" y="164" width="15" height="41" fill="#91bafb" stroke="none" rx="3" />
+<rect x="440" y="164" width="15" height="41" fill="#91bafb" stroke="none" rx="3" />
+<rect x="459" y="164" width="15" height="41" fill="#91bafb" stroke="none" rx="3" />
+<rect x="478" y="164" width="15" height="41" fill="#91bafb" stroke="none" rx="3" />
+<rect x="497" y="164" width="15" height="41" fill="#e6e8ec" stroke="none" rx="3" />
+<rect x="516" y="164" width="15" height="41" fill="#e6e8ec" stroke="none" rx="3" />
+<text x="629" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#656565" text-anchor="start">3   Overlap</text>
+<text x="629" y="67" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="650" fill="#1a1a1a" text-anchor="start">Two requests</text>
+<text x="629" y="257" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">96 generated tokens</text>
+<path d="M851 151H897m-9 -6l9 6 -9 6" stroke="#656565" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="629" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="550" fill="#1a1a1a" text-anchor="start">GPU   Decode A</text>
+<rect x="629" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="646" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="663" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="680" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="697" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="714" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="731" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="748" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="765" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="782" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="799" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<rect x="816" y="122" width="13" height="20" fill="#166df3" stroke="none" rx="3" />
+<text x="629" y="182" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="550" fill="#1a1a1a" text-anchor="start">ANE   Prefill B</text>
+<rect x="629" y="194" width="64" height="20" fill="#91bafb" stroke="none" rx="3" />
+<rect x="698" y="194" width="64" height="20" fill="#91bafb" stroke="none" rx="3" />
+<rect x="767" y="194" width="64" height="20" fill="#91bafb" stroke="none" rx="3" />
+<text x="924" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#656565" text-anchor="start">4   Compare</text>
+<text x="924" y="67" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="650" fill="#1a1a1a" text-anchor="start">GPU decode rate</text>
+<text x="924" y="257" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">Median retention   86.5%</text>
+<text x="924" y="111" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#656565" text-anchor="start">Idle · pair 3, tok/s</text>
+<rect x="924" y="125" width="148" height="13" fill="#e6e8ec" stroke="none" rx="6" />
+<rect x="924" y="125" width="144.6609756097561" height="13" fill="#9a9da2" stroke="none" rx="6" />
+<text x="1085" y="137" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1a1a1a" text-anchor="start">80.15</text>
+<text x="924" y="175" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#656565" text-anchor="start">Busy · pair 3, tok/s</text>
+<rect x="924" y="189" width="148" height="13" fill="#e6e8ec" stroke="none" rx="6" />
+<rect x="924" y="189" width="125.13219512195123" height="13" fill="#166df3" stroke="none" rx="6" />
+<text x="1085" y="201" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1a1a1a" text-anchor="start">69.33</text>
+</svg>

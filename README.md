@@ -1,4 +1,7 @@
-![Apple Neural Engine — LLM prefill on an M2 Pro](docs/cover.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.png">
+  <img src="docs/banner-light.png" width="100%" alt="ANE Prefill. Prompt processing on the Apple Neural Engine supplies keys and values for GPU decode.">
+</picture>
 
 # LLM prefill on the Apple Neural Engine
 
@@ -54,16 +57,10 @@ Use a fresh output file because the benchmark appends rows. Record swap pressure
 
 ## Execution path
 
-```mermaid
-flowchart TD
-    A["Prompt A · 512 token IDs"] --> B["ANE prefill"]
-    B --> C["First token and per-layer keys and values"]
-    C --> D["Seed MLX decoder"]
-    D --> E["GPU generates 96 tokens"]
-    F["Prompt B · independent token IDs"] --> G["ANE worker repeats prefill"]
-    E --> H["Compare GPU decode rates"]
-    G -. "Active only in busy windows" .-> H
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pipeline-dark.svg">
+  <img src="docs/pipeline.svg" width="100%" alt="The Neural Engine prepares a prompt and hands its KV cache to MLX. A second prompt can contend with GPU decoding.">
+</picture>
 
 [ANEForge](https://github.com/sbryngelson/ANEForge) compiles the prefill graph for a fixed prompt capacity, or *bucket*. After prefill, the implementation trims padding from the keys and values (KV) of each attention layer. The [decoder](hybrid.py) adopts those tensors, applies Qwen3's per-head query and key normalization during generation, and continues on the GPU.
 
@@ -108,7 +105,10 @@ A 128-token input processed at 1,186 effective tokens/s in the padded run, compa
 
 For a product of matrices of shape `M × K` and `K × N`, the reduction runs along `K`. The experiment holds `M = 1,024` and `K × N = 16,777,216` fixed. Each point therefore performs the same number of multiply-adds with the same number of weights.
 
-![Median ANE throughput by reduction width. FP16 peaks at K 2048 and W8A16 at K 4096.](docs/reduction.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reduction-dark.svg">
+  <img src="docs/reduction.svg" width="100%" alt="Median ANE throughput by reduction width. FP16 peaks at K 2048 and W8A16 at K 4096.">
+</picture>
 
 | K | N | FP16 TFLOP/s | W8A16 TFLOP/s |
 |---:|---:|---:|---:|
